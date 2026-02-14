@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: product-service
+
+
+  # =================================================
+  # DATASOURCE - POSTGRESQL -H2 PARA DESARROLLO
+  # =================================================
+  datasource:
+    url: jdbc:h2:file:./data/product-db;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # Inicialización de datos SQL
+#  sql:
+#    init:
+#      mode: always
+#      schema-locations: classpath:schema.sql
+#      data-locations: classpath:data.sql
+#      continue-on-error: true
+
+  # =================================================
+  # JPA
+  # =================================================
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+    h2:
+      console:
+        enabled: true
+        path: /h2-console
+
+# =================================================
+# DOCUMENTACIÓN OPENAPI
+# =================================================
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+#  packages-to-scan: com.tecnostore.product_service.infrastructure.adapter.input.rest
+
+# =================================================
+# CONFIGURACIÓN DEL SERVIDOR
+# =================================================
+server:
+  port: ${PORT:8081}
+  servlet:
+    context-path:
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: never  # Seguridad
+
+# =================================================
+# LOGGING
+# =================================================
+logging:
+  level:
+    com.tecnostore.product_service: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: WARN
+    org.flywaydb: INFO
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
